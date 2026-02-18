@@ -2,11 +2,21 @@ const Header = (props) => {
   return (<h1>{props.title}</h1>)
 }
 
-const Content = props => {
-  return (
+const Part = (props) => {
+return (
     <p>
         {props.title} {props.numOfExer}
       </p>
+  )
+}
+
+const Content = props => {
+  return (
+    <>
+      <Part title={props.part1} numOfExer={props.exercises1}/>
+      <Part title={props.part2} numOfExer={props.exercises2}/>
+      <Part title={props.part3} numOfExer={props.exercises3}/>
+    </>
   )
 }
 
@@ -27,9 +37,7 @@ const App = () => {
   return (
     <div>
       <Header title={course}/>
-      <Content title={part1} numOfExer={exercises1}/>
-      <Content title={part2} numOfExer={exercises2}/>
-      <Content title={part3} numOfExer={exercises3}/>
+      <Content part1={part1} exercises1={exercises1} part2={part2} exercises2={exercises2} part3={part3} exercises3={exercises3}/>
       <Footer sum={exercises1 + exercises2 + exercises3}/>
     </div>
   )
